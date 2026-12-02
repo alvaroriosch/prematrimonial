@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+@import "@fontsource/cormorant-garamond/latin-700.css";
+@import "@fontsource/cormorant-garamond/latin-500-italic.css";
+@import "@fontsource/cormorant-garamond/latin-600-italic.css";
+@import "@fontsource/cormorant-garamond/latin-700-italic.css";
+@import "@fontsource/source-sans-3/latin-400.css";
+@import "@fontsource/source-sans-3/latin-400-italic.css";
+@import "@fontsource/source-sans-3/latin-600.css";
+@import "@fontsource/source-sans-3/latin-600-italic.css";
+
+@theme {
+  --font-sans: "Source Sans 3", ui-sans-serif, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, serif;
+
+  --color-ivory: #f7f1e8;
+  --color-ivory-deep: #efe6d8;
+  --color-background: #f7f1e8;
+  --color-surface: #fffdf8;
+  --color-parchment: #f8f1e3;
+  --color-text: #3f3a45;
+  --color-text-muted: #6e6774;
+  --color-rose: #c97b84;
+  --color-rose-soft: #f6e4e6;
+  --color-primary: #c97b84;
+  --color-marian: #6b8cae;
+  --color-marian-ink: #3d5f80;
+  --color-marian-soft: #e4eef6;
+  --color-gold: #c4a574;
+  --color-gold-soft: #f4ebd9;
+  --color-sage: #7ba39a;
+  --color-sage-soft: #e4f0ed;
+  --color-secondary: #7ba39a;
+  --color-lilac: #8b7cb3;
+  --color-lilac-soft: #ede7f6;
+  --color-accent: #8b7cb3;
+  --color-border: #e6ddd4;
+  --color-block1: #f3e6d8;
+  --color-block2: #e4eef6;
+  --color-block3: #f4ebd9;
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-text);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    background: var(--color-ivory);
+    color: var(--color-text);
+  }
+
+  ::selection {
+    background: var(--color-rose-soft);
+    color: var(--color-text);
+  }
+}
+
+.rich-text {
+  overflow-wrap: break-word;
+}
+
+.rich-text p {
+  margin: 0;
+}
+
+.rich-text p + p {
+  margin-top: 0.75rem;
+}
+
+.rich-text ul,
+.rich-text ol {
+  margin: 0.75rem 0;
+  padding-left: 1.5rem;
+}
+
+.rich-text > :first-child {
+  margin-top: 0;
+}
+
+.rich-text > :last-child {
+  margin-bottom: 0;
+}
+
+.rich-text ul {
+  list-style: disc;
+}
+
+.rich-text ol {
+  list-style: decimal;
+}
+
+.rich-text li {
+  display: list-item;
+}
+
+.rich-text li + li {
+  margin-top: 0.25rem;
+}
+
+.rich-text strong,
+.rich-text b {
+  font-weight: 600;
+}
+
+.rich-text em,
+.rich-text i {
+  font-style: italic;
+}
+
+.rich-text u {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.ProseMirror-focused,
+.ProseMirror:focus {
+  outline: none;
+}
+
+.ProseMirror-gapcursor {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+}
+
+.ProseMirror-gapcursor:after {
+  position: absolute;
+  top: -2px;
+  width: 20px;
+  border-top: 1px solid var(--color-marian);
+  content: "";
+}
+
+.ProseMirror-focused .ProseMirror-gapcursor {
+  display: block;
+}
+
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  html,
+  body {
+    background: var(--color-surface) !important;
+    color: var(--color-text) !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .parchment-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .workbook-cover {
+    break-after: page;
+    break-inside: auto;
+  }
+
+  .delivery-module {
+    break-before: page;
+  }
+
+  .print-photo {
+    max-height: 55mm;
+  }
+
+  .show-in-print {
+    display: block !important;
+  }
+
+  details,
+  details > * {
+    display: block !important;
+  }
+
+  a[data-print-href]::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8rem;
+    font-style: normal;
+    word-break: break-all;
+  }
+}

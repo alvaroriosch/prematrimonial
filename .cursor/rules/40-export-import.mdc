@@ -1,0 +1,25 @@
+---
+description: Flujo de exportar e importar el cuaderno (JSON/ZIP) y la vista PDF de entrega
+alwaysApply: false
+---
+
+# Exportar, importar y PDF
+
+Úsalo al implementar `exportBundle`, `importBundle`, `DeliveryPage` o la impresión.
+
+## Exportar
+
+- Sin medios: descargar solo `respuestas.json` (`schemaVersion: 1`, `exportedAt` en ISO).
+- Con fotos/videos: ZIP con `respuestas.json` en la raíz + `media/{nn}/...` (mismas rutas que en el JSON). Sin carpeta wrapper `data/` o `public/`.
+- Si el archivo supera ~20 MB, avisar (Gmail ~25 MB): comprimir, quitar videos o usar `externalUrl`. Videos pocos y opcionales.
+
+## Importar
+
+- Botón y **arrastrar** JSON o ZIP (portada, índice o entrega).
+- Restaurar textos y blobs a IndexedDB. Si choca con un borrador local, aplicar la regla de fusión de la regla de datos (nunca pisar en silencio).
+
+## PDF / impresión
+
+- Vista `#/entrega` con carátula del cuaderno (nombres, fecha, encuentros hechos). Deja claro que **no** es el certificado oficial de la Vicaría.
+- `window.print` + `@media print`. Miniaturas de fotos si es razonable; videos no se incrustan (se indica archivo o enlace).
+- Botón `mailto:prematrimonialvetpm@gmail.com` (asunto y cuerpo; el adjunto lo pone la pareja).

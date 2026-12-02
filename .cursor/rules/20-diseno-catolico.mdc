@@ -1,0 +1,31 @@
+---
+description: Paleta, tipografías y ornamentos católicos en pasteles
+globs: src/**/*.tsx,src/**/*.css,tailwind.config.*
+alwaysApply: false
+---
+
+# Diseño
+
+Serena, digna, no infantil ni recargada (misal contemporáneo, papel marfil).
+
+## Tokens
+
+- Fondo `ivory` `#F7F1E8` / `ivoryDeep` `#EFE6D8` / `surface` `#FFFDF8` / `parchment` `#F8F1E3`
+- Texto `text` `#3F3A45` / `textMuted` `#6E6774` / borde `#E6DDD4`
+- Rosa `primary` `#C97B84` / `roseSoft` `#F6E4E6`
+- Azul mariano `#6B8CAE` / `marianSoft` `#E4EEF6`
+- Dorado suave `#C4A574` / `goldSoft` `#F4EBD9`
+- Salvia `#7BA39A` / `sageSoft` `#E4F0ED`
+- Lila `#8B7CB3` / `lilacSoft` `#EDE7F6`
+- Bloque I `#F3E6D8` · Bloque II `#E4EEF6` · Bloque III `#F4EBD9`
+
+Fondos siempre claros; rosa, oro y azul solo en botones, filetes e iconos.
+
+## Tipo y ornamentos
+
+- Títulos, rúbricas y oraciones: **Cormorant Garamond** (local, `@fontsource`), itálica en oraciones.
+- Cuerpo y UI: **Source Sans 3** (local), ≥16px, interlineado 1.5–1.7.
+- Fuentes en el bundle; no dependas de Google Fonts en runtime.
+- SVG ligeros propios: cruz, anillos entrelazados, paloma. Un motivo por sección. `OrnamentDivider`, `ParchmentCard`.
+- Vitral = degradado muy suave, no una foto. Sin emojis como iconografía principal. Sin escudos oficiales.
+- Impresión (`@media print`): márgenes de libro, portada del cuaderno, ocultar navegación y botones, fondo claro.

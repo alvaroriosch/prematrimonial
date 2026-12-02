@@ -1,0 +1,29 @@
+---
+description: Schema del itinerario y del cuaderno de respuestas
+globs: src/data/**,src/types/**,src/db/**
+alwaysApply: false
+---
+
+# Datos
+
+Dos mundos: **itinerario** (`src/data/modules.json`, inmutable, va en el bundle) y **cuaderno** (`respuestas.json`, lo genera la pareja).
+
+## Itinerario
+
+- 18 módulos en orden, `sharedPrayers`, `questionnaires`.
+- Recurso con `text` + `fullTextExtracted`: muéstralo completo en la app (no solo el enlace).
+- `copyrightRestricted`: no copies la letra; título + video + enlace.
+- `pending` (p. ej. formulario del 18): deja el enlace, no inventes el contenido.
+- `embeddedQuestions` es solo ayuda visual en la lectura. Los campos oficiales de entrega son `moments.activities` y `questionnaires`. No inventes objetivos formales.
+
+## Cuaderno (`schemaVersion: 1`)
+
+`exportedAt`, `basedOnExportedAt`, `couple`, `progress[]`, `answers[]` (`fieldId`, `moduleNumber`, `value`, `media[]`, `updatedAt`), `questionnaires[]`.
+
+Medios: `media/{nn}/{fieldId}-{seq}.{ext}` (nn = 01–18). `externalUrl` opcional (YouTube no listado si pesa).
+
+## Fusión al importar
+
+- Al abrir: carga el borrador de IndexedDB. No hagas `fetch` al disco.
+- Importar JSON/ZIP: si no hay borrador, úsalo. Si hay conflicto, diálogo: quedarse con lo local, cargar lo importado (ofrecer exportar antes) o fusionar por `updatedAt` (gana el más reciente; empate → local). Nunca pisar en silencio.
+- Tras importar, `basedOnExportedAt = imported.exportedAt`.

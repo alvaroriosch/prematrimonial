@@ -1,0 +1,17 @@
+---
+description: Convenciones React, TypeScript y Tailwind
+globs: src/**/*.ts,src/**/*.tsx
+alwaysApply: false
+---
+
+# Código
+
+- React + TypeScript estricto. Componentes pequeños, un propósito por archivo.
+- Estructura: `pages/`, `components/{layout,visual,ui,module}/`, `hooks/`, `db/`, `lib/`, `types/`, `data/`.
+- Estado de respuestas solo a través de hooks + `db/repo.ts` (Dexie). No dupliques persistencia.
+- Export/import de cuaderno: `lib/exportBundle.ts` y `lib/importBundle.ts` (JSZip).
+- Rutas con **HashRouter**: `#/`, `#/itinerario`, `#/encuentro/:number`, `#/entrega`, `#/ayuda`.
+- Tailwind para estilos; evita CSS global salvo tokens, fuentes e `@media print`.
+- Accesibilidad: labels en campos, foco visible, contraste AA, teclado. Sin iconos solo-emoji como UI principal.
+- Nombres de campos de respuesta = `fieldId` de `modules.json`. No los renombres.
+- `npm run build` debe funcionar con `base: './'` y el plugin singlefile. No asumas un servidor en producción.

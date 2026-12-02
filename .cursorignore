@@ -1,0 +1,19 @@
+# Dependencias y build
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Respuestas y medios pesados de la pareja (no indexar en Cursor)
+*.mp4
+*.mov
+*.webm
+*.mkv
+cuaderno-*.zip
+cuaderno-*.json
+respuestas.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.local

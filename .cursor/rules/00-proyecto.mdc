@@ -1,0 +1,20 @@
+---
+description: Objetivo y restricciones del Itinerario Prematrimonial
+alwaysApply: true
+---
+
+# Itinerario Prematrimonial
+
+App local (cuaderno de 18 encuentros) para una pareja. UI en **español**.
+
+## Restricciones
+
+- Sin backend, sin cuentas, sin publicar (no Vercel/Netlify/GitHub Pages ni `git push` como flujo).
+- Build para **doble clic en Windows**: `base: './'`, **HashRouter**, **vite-plugin-singlefile** (un HTML, si es posible).
+- **No** hagas `fetch` de `modules.json` ni de archivos locales: en `file://` falla. El itinerario se importa en el bundle (`import itinerary from './data/modules.json'`).
+- IndexedDB (Dexie) = autoguardado del borrador. Las respuestas ajenas entran por **Importar** (botón o arrastre de JSON/ZIP), no al arrancar.
+- Exportar: ZIP (`respuestas.json` + `media/`) o solo JSON si no hay medios. Avisa si el archivo se acerca a **20 MB** (Gmail ~**25 MB**). Videos pocos y opcionales.
+- **No inventes** textos de módulos, oraciones, lecturas ni letras. Lee `src/data/modules.json` y `docs/PLAN_CURSOR.md` del disco; no los pegues en el chat.
+- Letras con `copyrightRestricted`: título + video + enlace, nunca la letra completa.
+- Una **fase a la vez**. No reescribas toda la app. No borres `.cursor/`, `docs/` ni `src/data/modules.json`.
+- La carátula del cuaderno no es el certificado oficial de la Vicaría.
